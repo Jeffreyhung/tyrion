@@ -388,44 +388,37 @@ function redirectResponse(location, cfg) {
 
 // Shares its design tokens with public/index.html so every page looks like one product.
 const PAGE_STYLE = `
-  :root { --bg:#f4f5f9; --card:#fff; --text:#14161f; --muted:#646b7a; --line:#e3e6ee; --field:#f8f9fc;
-          --accent:#4f46e5; --accent-hover:#4338ca; --accent-soft:#eef0ff; --accent-text:#3730a3;
-          --danger:#dc2626; --danger-soft:#fef2f2; --glow-a:rgba(79,70,229,.18); --glow-b:rgba(236,72,153,.12);
-          --shadow:0 24px 60px -24px rgba(20,22,31,.28); --ring:0 0 0 4px rgba(79,70,229,.18); }
+  :root { --bg:#f5f6f8; --text:#10131a; --muted:#5a6170; --line:#d5d9e0;
+          --link:#0a2fd6; --link-hover:#071f99; --on-link:#fff; --danger:#b42318; --on-danger:#fff;
+          --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#0e1017; --card:#161925; --text:#eef0f6; --muted:#9aa2b5; --line:#262a38; --field:#0f1219;
-            --accent:#7c74ff; --accent-hover:#9089ff; --accent-soft:#1f1e3d; --accent-text:#c7c3ff;
-            --danger:#f87171; --danger-soft:#2a1516; --glow-a:rgba(124,116,255,.22); --glow-b:rgba(236,72,153,.14);
-            --shadow:0 24px 60px -24px rgba(0,0,0,.7); --ring:0 0 0 4px rgba(124,116,255,.28); }
+    :root { --bg:#101216; --text:#e8eaee; --muted:#9aa1ad; --line:#2b2f37;
+            --link:#8fb0ff; --link-hover:#b3c9ff; --on-link:#0c1020; --danger:#ff8a7a; --on-danger:#2a0b06; }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 20px;
-         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; line-height: 1.5; color: var(--text);
-         background: radial-gradient(60vw 60vw at 10% -10%, var(--glow-a), transparent 60%),
-                     radial-gradient(50vw 50vw at 100% 110%, var(--glow-b), transparent 60%), var(--bg); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
-          padding: 32px; max-width: 480px; width: 100%; text-align: center; }
-  .mark { width: 44px; height: 44px; border-radius: 12px; background: var(--accent); margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; }
-  h1 { font-size: 1.35rem; letter-spacing: -.01em; margin: 0 0 .5rem; }
-  p { color: var(--muted); margin: 0 0 1rem; }
-  a { color: var(--accent-text); }
-  .url { word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem; text-align: left;
-         background: var(--field); border: 1px solid var(--line); padding: .75rem; border-radius: 10px; margin-bottom: 1.25rem; }
-  .btn, a.button { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 20px; font: inherit; font-weight: 600;
-                   color: #fff; background: var(--accent); border: 0; border-radius: 10px; text-decoration: none; cursor: pointer; }
-  .btn:hover, a.button:hover { background: var(--accent-hover); }
-  .btn:focus-visible, a.button:focus-visible, .input:focus { outline: none; box-shadow: var(--ring); }
-  a.button.danger { background: var(--danger); }
-  a.button.ghost { color: var(--accent-text); background: var(--accent-soft); }
-  .input { width: 100%; height: 50px; padding: 0 14px; font: inherit; color: var(--text); background: var(--field);
-           border: 1.5px solid var(--line); border-radius: 10px; margin-bottom: 12px; }
-  .input:focus { border-color: var(--accent); background: var(--card); }
-  .widget { display: flex; justify-content: center; min-height: 65px; margin: 1rem 0; }
-  .out { margin-top: 1rem; word-break: break-all; }
-  @media (prefers-reduced-motion: no-preference) { .card { animation: rise .45s cubic-bezier(.2,.8,.2,1) both; } @keyframes rise { from { opacity: 0; transform: translateY(12px); } } }
+  body { margin: 0; padding: clamp(20px, 4vw, 40px) clamp(20px, 9vw, 140px) 40px;
+         font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; line-height: 1.5;
+         color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 34rem; }
+  .logo { display: inline-block; font-weight: 700; font-size: 1.0625rem; letter-spacing: -.01em; text-decoration: none; color: var(--text);
+          margin-bottom: clamp(48px, 14vh, 140px); }
+  h1 { font-size: clamp(1.75rem, 4.5vw, 2.5rem); line-height: 1.15; font-weight: 650; letter-spacing: -.025em; margin: 0 0 12px; }
+  p { color: var(--muted); margin: 0 0 24px; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:hover { color: var(--link-hover); }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+  .url { word-break: break-all; font-family: var(--mono); font-size: .875rem;
+         border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; margin-bottom: 24px; }
+  .btn, a.button { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px; font: inherit; font-weight: 600;
+                   color: var(--on-link); background: var(--link); border: 0; border-radius: 4px; text-decoration: none; cursor: pointer; }
+  .btn:hover, a.button:hover { color: var(--on-link); background: var(--link-hover); }
+  a.button.danger, a.button.danger:hover { color: var(--on-danger); background: var(--danger); }
+  .input { display: block; width: 100%; height: 56px; padding: 0; font-family: var(--mono); font-size: 1.0625rem; color: var(--text); background: transparent;
+           border: 0; border-bottom: 2px solid var(--text); border-radius: 0; outline: none; margin: 8px 0 16px; }
+  .input:focus { border-bottom-color: var(--link); box-shadow: 0 2px 0 var(--link); }
+  .widget { min-height: 65px; margin: 0 0 16px; }
+  .out { margin-top: 24px; word-break: break-all; font-family: var(--mono); }
 `;
-
-const PAGE_MARK = `<div class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 32 32" fill="none"><path d="M11 13.5a4.5 4.5 0 0 1 4.5-4.5h1a4.5 4.5 0 0 1 0 9h-1" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M21 18.5a4.5 4.5 0 0 1-4.5 4.5h-1a4.5 4.5 0 0 1 0-9h1" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>`;
 
 function page(title, body) {
   return `<!DOCTYPE html>
@@ -439,8 +432,8 @@ function page(title, body) {
 <style>${PAGE_STYLE}</style>
 </head>
 <body>
-<div class="card">
-${PAGE_MARK}
+<div class="wrap">
+<a class="logo" href="/">Tyrion</a>
 ${body}
 </div>
 </body>
@@ -448,7 +441,7 @@ ${body}
 }
 
 function notFoundPage() {
-  return page("404 Not Found", `<h1>This link doesn't exist</h1><p>It may have expired or been typed incorrectly.</p><a class="button ghost" href="/">Create a short link</a>`);
+  return page("404 Not Found", `<h1>This link doesn't exist</h1><p>It may have expired or been typed incorrectly.</p><a class="button" href="/">Create a short link</a>`);
 }
 
 function errorPage() {
@@ -511,7 +504,7 @@ function challengeUnavailablePage() {
 /** Minimal homepage used when neither ASSETS nor HOMEPAGE_URL is configured. */
 function fallbackHomepage(cfg) {
   const body = `
-<h1>Tyrion URL Shortener</h1>
+<h1><label for="url">Paste a long link</label></h1>
 <form id="f">
   <input id="url" class="input" type="url" required placeholder="https://example.com/very/long/link" autofocus>
   <div id="turnstile-box" class="widget" hidden></div>
